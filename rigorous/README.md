@@ -1,7 +1,7 @@
 # rigorous
 
-> The engineering counterpart of [`impeccable`](https://github.com/anthropics/skills/tree/main/skill-creator).
-> One skill, 14 commands, 3 standards files.
+> The engineering counterpart of [`impeccable`](https://impeccable.skills.sh).
+> One skill, 15 commands, 3 standards files.
 
 Disciplined code, low-ceremony, opinionated. Setup writes your team's engineering posture once (`PRINCIPLES.md`, `STACK.md`, `TESTING.md`). Every sub-command after that reads them so output never drifts from your team's standards.
 
@@ -28,6 +28,7 @@ Inside Claude Code or any harness that supports skills:
 /rigorous critique <target>     Acid review — what's complicated, what can be cut
 /rigorous audit <target>        Technical audit (perf, security, deps, races)
 /rigorous architect <subsystem> System design review
+/rigorous review-feedback <pr> Verify and act on code review comments you received
 /rigorous simplify <target>     Strip ceremony, dead code, premature abstraction
 /rigorous harden <target>       Boundary validation, edge cases, observability
 /rigorous refactor <target>     Restructure without changing behavior
@@ -57,6 +58,7 @@ The core laws every command honors regardless of what's in your standards files 
 4. **No half-finished work.** No feature flags / TODO without an issue link / functions with stubbed branches.
 5. **The slop test.** If a senior engineer could say "AI wrote that" without doubt, rework it.
 6. **Reversibility before risk.** Confirm before destructive operations.
+7. **Verify before claiming done.** No "fixed" or "passing" without a command run and read this session; regression tests seen failing first; subagent success checked against the diff.
 
 ## Landing page
 
@@ -66,14 +68,18 @@ The core laws every command honors regardless of what's in your standards files 
 
 | | rigorous | other code skills |
 |---|---|---|
-| Install | one package, 14 commands | several packages across orgs |
+| Install | one package, 15 commands | several packages across orgs |
 | Standards | three durable files | global system prompts only |
 | Gates | shape required for craft / tdd | optional or absent |
 | Engineering laws | baked into every command | depends on which skill you invoke |
 | Review isolation | clean-context subagents, dual-axis (Standards vs Spec) | inline self-review or single-axis |
 | Test discipline | seam-confirmed, behavior-only TDD | test-first without an agreed contract surface |
 
-Honest take: [`obra/superpowers`](https://github.com/obra/superpowers) and [`mattpocock/skills`](https://github.com/mattpocock/skills) have excellent individual skills. Use them too. `rigorous` is for teams that want one cohesive frame over fourteen separate packages.
+Honest take: [`obra/superpowers`](https://github.com/obra/superpowers) and [`mattpocock/skills`](https://github.com/mattpocock/skills) have excellent individual skills. Use them too. `rigorous` is for teams that want one cohesive frame over fifteen separate packages.
+
+## Credits
+
+The verify-before-claiming law and the `review-feedback` command build on ideas from [`obra/superpowers`](https://github.com/obra/superpowers) (verification-before-completion, receiving-code-review), rewritten in rigorous's own terms. The subagent briefing and review-triage practices were sharpened by reading [`mattpocock/skills`](https://github.com/mattpocock/skills).
 
 ## License
 
