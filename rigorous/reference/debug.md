@@ -23,6 +23,20 @@ If any of those four is missing, you didn't debug — you patched.
 
 ## Process
 
+### 0. Red-capable loop first
+
+Before any hypothesis, build **one command** that reproduces the failure deterministically and prints pass/fail. Pick the cheapest that fits:
+
+| Situation | Loop |
+|---|---|
+| Logic bug | failing test |
+| HTTP / CLI | `curl` or script with exit code |
+| Regression between known commits | `git bisect run <script>` |
+| "Worked before" | differential run, old vs new, same input |
+| Flaky | loop N times or fuzz inputs until the failure rate is measurable |
+
+No loop buildable (needs prod data, hardware, access)? Say so and stop guessing. Ask for the missing piece or for permission to instrument.
+
 ### 1. Reproduce
 
 Get the bug to fire on demand. Write a minimal test that exhibits it. The test fails — that's the starting line.
@@ -34,6 +48,8 @@ For environment-dependent bugs (works locally, fails in prod): identify the diff
 ### 2. Form a hypothesis
 
 State explicitly: "I believe X is happening because Y." This is testable.
+
+Write **3 ranked hypotheses** and show them to the user before testing any. Each one: the claim, why it ranks where it does, and the cheapest check that would kill it. A hypothesis no check can falsify is not a hypothesis.
 
 Avoid:
 - "Something with the database" — too vague.
@@ -47,6 +63,8 @@ Do:
 Don't fix yet. **Confirm the cause first.** Add a focused log, hit a breakpoint, query the DB at the failing time, inspect the network response.
 
 If the hypothesis is confirmed → step 4. If not, refine and retest. Don't fix based on unconfirmed guesses.
+
+Tag every temporary probe with a unique marker (`[DEBUG-a3f]`) so the cleanup is one grep, not memory.
 
 ### 4. Reach the root, not the proximate
 
@@ -75,6 +93,8 @@ The test you wrote in step 1 (or a refined version) goes into the suite. It must
 - Have a name that future readers will associate with this exact bug class.
 
 If the bug only manifests under specific conditions (timing, concurrency), the test must reproduce those conditions reliably. Flaky regression tests are worse than no test.
+
+**Stop rule.** Three failed fixes means the model is wrong, not the patch. Stop patching, question the design or the assumption you have not checked, and report to the user before a fourth attempt.
 
 ### 7. Verify the fix doesn't break adjacent behavior
 
@@ -122,6 +142,14 @@ After debug:
 - Fix (the smallest one that addresses Y).
 - Regression test (committed).
 - Notes on what was ruled out, if it took multiple hypotheses.
+
+## Cleanup checklist
+
+- [ ] `grep -rn "\[DEBUG-"` returns nothing.
+- [ ] No leftover logs, breakpoints, `.only`, sleeps, or scratch files.
+- [ ] Regression test fails on the old code, passes on the new.
+- [ ] Original repro loop passes; full suite run.
+- [ ] Cause statement written, ruled-out hypotheses noted.
 
 ## Discipline
 

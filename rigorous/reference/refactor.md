@@ -18,6 +18,12 @@ Channeled from Martin Fowler's *Refactoring* discipline: small steps, tests afte
 - "I think this would be cleaner." If the team isn't blocked by current structure, leave it.
 - Right before a release. Refactor introduces risk; don't stack with deploy risk.
 
+## Intake
+
+The work list comes from `critique` findings (or the pain that triggered the task), not from browsing. Take only items that change structure; cuts go to `simplify`, behavior changes to `craft`.
+
+Refactoring is its own step, never part of the red/green loop. Under `tdd`, finish green, commit, then refactor with the tests as the safety net.
+
 ## The contract
 
 **Behavior must not change.** Tests pass before refactor, pass after, and pass at every checkpoint in between. If they don't, you broke something — revert and try a smaller step.

@@ -31,6 +31,10 @@
     "description": "System-design review at the subsystem level. Maps modules + dependencies, traces data/control flow, evaluates abstraction lines, consistency story, failure model. Returns strengths + weaknesses + actionable changes.",
     "argumentHint": "[subsystem]"
   },
+  "review-feedback": {
+    "description": "Act on code review feedback you received. Verify each suggestion against the code, ask about unclear items before changing anything, push back with evidence when one is wrong or unneeded, then fix one item at a time with tests and reply per item.",
+    "argumentHint": "[PR number, review text, or comment link]"
+  },
   "simplify": {
     "description": "Strip code to its essence. Removes dead code, premature abstractions, unnecessary state and indirection. Behavior must not change. Different from refactor (which restructures).",
     "argumentHint": "[target file or area]"

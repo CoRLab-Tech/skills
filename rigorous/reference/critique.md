@@ -79,7 +79,25 @@ These are the most common things to call out:
 
 **Double-state.** A piece of data stored in two places that have to be kept in sync. They will go out of sync. Pick one source of truth.
 
-### 4. Output format
+**Named smells** (judgement calls, not rules; PRINCIPLES.md overrides them, and a smell with no concrete cost in this diff is not a finding):
+
+- **Feature Envy.** A function mostly reads another module's data. Move it there.
+- **Shotgun Surgery.** One logical change forces edits in many files. The concept is smeared.
+- **Divergent Change.** One module changes for unrelated reasons. Split by reason.
+- **Data Clumps.** The same 3+ fields travel together through signatures. Give them a type, if three call sites agree.
+- **Primitive Obsession.** Raw strings and numbers carrying domain meaning (ids, roles, money). Type them only where mix-ups are plausible.
+
+### 4. Validate before reporting
+
+For every `block` and high-impact finding, re-read the cited lines and confirm the claim holds in the current code. Drop what you cannot confirm; do not downgrade it to a nit to keep it in.
+
+**Do not flag:**
+- Issues that pre-exist and sit outside the diff (note once, separately, if load-bearing).
+- What the linter, formatter, or typechecker already catches.
+- Speculative input-dependent bugs with no concrete input that triggers them.
+- Style the formatter owns.
+
+### 5. Output format
 
 Don't write a wall of prose. Write a list. Each item:
 
@@ -98,7 +116,7 @@ Example:
 
 The user can act on each item independently.
 
-### 5. End with an overall verdict
+### 6. End with an overall verdict
 
 After the list, one paragraph: is the code shippable? If not, what's the load-bearing problem?
 

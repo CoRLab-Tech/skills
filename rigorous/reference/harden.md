@@ -77,6 +77,16 @@ State which pattern is in use and where. "Idempotent" with no detail is not a ha
 
 ## Process
 
+### 0. Silent-failure sweep
+
+Grep for the places errors already vanish, before adding anything new:
+
+- `catch` / `except` blocks that swallow or log-and-continue.
+- Fallbacks and defaults that mask a failure (`?? []`, `|| {}`, `return null` on error).
+- Ignored promise rejections, unchecked return codes, `.catch(() => {})`.
+
+Each hit is fixed (propagate, or handle where it can be acted on) or listed in "not addressed" with the reason.
+
 ### 1. Map the boundaries
 
 Make a list of every place data crosses from outside the trust domain. This is the work surface.
@@ -94,7 +104,7 @@ For each boundary, add the smallest piece of code that addresses the actual risk
 
 ### 4. Add the test
 
-Hardening that isn't tested isn't hardening. Write a test that fails without your fix.
+Hardening that isn't tested isn't hardening. Each hardening gets a test that exercises the **failure path** (timeout, garbage response, duplicate retry) and fails without your fix. A test of the happy path proves nothing here.
 
 ### 5. Add the observability — only what helps incidents
 

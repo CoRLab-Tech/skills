@@ -9,6 +9,16 @@ System-design review at the subsystem or whole-app level. The altitude is layers
 - Onboarding a teammate who needs the mental model.
 - A subsystem that has accumulated > 6 months of patches and feels off.
 
+## Scoping
+
+Large repo? Start where change happens, not where the code is biggest:
+
+```bash
+git log --format= --name-only --since="6 months ago" | sort | uniq -c | sort -rn | head -20
+```
+
+High-churn files are where the boundaries are wrong. Review those first.
+
 ## The five questions
 
 For the subsystem under review, answer:
@@ -35,6 +45,19 @@ If the answer is "one big function," the layers aren't enforced — and that may
 If the answer is "the request goes through 7 layers, each one passing the same data downward," the layering is theatrical. Collapse.
 
 ### 3. Where do the abstraction lines fall?
+
+**Deletion test.** Imagine deleting the module. If callers barely change, it was a pass-through; delete it. If the complexity reappears in N callers, it was earning its keep.
+
+**Seams.** One adapter behind an interface is a hypothetical seam; two is a real one. Don't add a port until the second implementation exists (a test double counts as one only if tests need it).
+
+Dependencies decide how a module is tested:
+
+| Category | Example | Test with |
+|---|---|---|
+| In-process | pure logic, own modules | call directly, no doubles |
+| Local-substitutable | Postgres, filesystem, queue | the real thing locally (container, temp dir) |
+| Remote-owned | another team's service | contract test + fake at the seam |
+| True external | payment, email, SaaS | fake at the seam + recorded responses |
 
 Good lines:
 - Process boundaries (HTTP, queue, file).
@@ -68,7 +91,7 @@ A short doc, ~1–2 pages, with sections for each of the five questions. Diagram
 
 End with **3 strengths** and **3 weaknesses**. Be willing to say a system is well-architected. Equally willing to say it's tangled. The goal is honest assessment, not balanced theater.
 
-**When the verdict is "restructure":** don't ship a single target design that won by being first. Produce **two competing target designs** — via parallel subagents with clean briefs when the harness has them, sequentially and steelmanned when it doesn't — each with its module map, migration plan, cost estimate, and risks. Recommend one; keep the loser's cost/risk table in the doc so the user sees why. A recommendation without a costed alternative is an opinion, not a review. (When the verdict is "the system is fine", none of this applies — say so and stop.)
+**When the verdict is "restructure":** don't ship a single target design that won by being first. Produce **two competing target designs** — via parallel subagents with clean briefs when the harness has them, sequentially and steelmanned when it doesn't — each with its module map, migration plan, cost estimate, and risks. Give each design a different constraint so they differ in kind, not in naming: **minimise the interface**, **maximise flexibility**, **optimise the common caller**. Recommend one; keep the loser's cost/risk table in the doc so the user sees why. A recommendation without a costed alternative is an opinion, not a review. (When the verdict is "the system is fine", none of this applies — say so and stop.)
 
 ## Common findings to look out for
 

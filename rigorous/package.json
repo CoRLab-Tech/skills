@@ -1,7 +1,7 @@
 {
   "name": "@corlab-tech/rigorous",
-  "version": "0.1.0",
-  "description": "Engineering counterpart of impeccable. One skill, 14 commands, 3 standards files. Disciplined code, low-ceremony, opinionated.",
+  "version": "0.2.0",
+  "description": "Engineering counterpart of impeccable. One skill, 15 commands, 3 standards files. Disciplined code, low-ceremony, opinionated.",
   "keywords": [
     "claude",
     "claude-code",
@@ -17,10 +17,11 @@
   "homepage": "https://rigorous.corlab.tech",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/CoRLab-Tech/rigorous.git"
+    "url": "git+https://github.com/CoRLab-Tech/skills.git",
+    "directory": "rigorous"
   },
   "bugs": {
-    "url": "https://github.com/CoRLab-Tech/rigorous/issues"
+    "url": "https://github.com/CoRLab-Tech/skills/issues"
   },
   "license": "Apache-2.0",
   "author": "Corlab Tech",
