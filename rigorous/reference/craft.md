@@ -16,11 +16,17 @@ For trivial changes (single-line fix, dependency bump, typo), `shape=not_require
 
 ## Process
 
+### 0. Branch guard
+
+Never implement on `main` / `master` / `develop`. Create a branch first, unless the user says to work in place.
+
 ### 1. Re-read the shape plan
 
 Before editing, re-read the approved plan. Note the file list, schema changes, test plan, open-question answers. The plan is the contract.
 
 ### 2. Build in dependency order
+
+For crafts touching more than ~3 files, keep a short progress ledger (path named in the plan, one line per file: done / next / blocked). It survives context compaction. Delete it or leave it untracked at the end; never commit it.
 
 If the plan touches schema → routes → UI, build in that order. Each layer compiles + tests before moving to the next.
 
@@ -47,9 +53,13 @@ For UI changes: open the page in a browser, click through the golden path, monit
 
 For migrations: run the migration on a real DB, verify the schema, run a query that exercises the new column / index.
 
-### 6. State what changed
+### 6. Fresh-context review
 
-End-of-task message: 1–2 sentences naming the files changed and what's verified.
+Run `critique` on the diff (isolated when the harness allows) before declaring done. Fix `block` findings; report the rest.
+
+### 7. State what changed
+
+End-of-task message: 1–2 sentences naming the files changed and what's verified. "Done" claims need evidence from commands run this session (typecheck, tests, curl output), not from memory of earlier runs.
 
 ## Discipline
 

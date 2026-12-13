@@ -36,6 +36,9 @@ The user must read this in <90 seconds. Aim for ~25 lines. Sections in this orde
 ## Test plan
 <which tests prove this works — unit / integration / manual? — and the seams they assert at: exported function / endpoint / CLI / owned row shape>
 
+## Review focus
+<3-5 failure modes no planned test covers: bad input classes, concurrency, partial failure, migration/rollback, permissions. Say which you accept as risk>
+
 ## Tradeoffs / alternatives considered
 <2-3 alternatives you rejected and why. If you didn't consider any, you didn't shape — go think harder>
 
@@ -44,6 +47,8 @@ The user must read this in <90 seconds. Aim for ~25 lines. Sections in this orde
 ```
 
 ## Discipline
+
+**Look before you ask.** If the code can answer it (existing pattern, current schema, who calls this), read the code. Open questions are for what only the user knows.
 
 **Decide, don't list.** "We could use approach A or B" is not a plan. Pick A, say why, and note B as the rejected alternative.
 
@@ -71,9 +76,15 @@ Then judge: pick one, and fold the losers into "Tradeoffs / alternatives conside
 
 Everyday shapes skip all of this. Spawning three agents to plan a CRUD endpoint is ceremony — the thing this skill exists to kill.
 
+## Self-review before presenting
+
+- Every requirement maps to a file and a test. An orphan on either side is a gap or scope creep.
+- Names, types, and routes are spelled the same in every section.
+- Plan length is proportional to the change. A 25-line plan for a 40-line change is ceremony.
+
 ## Confirmation gate
 
-After writing the plan, **stop and wait for explicit user approval**. Do not start craft / tdd until you receive confirmation in a separate message.
+After the self-review and writing the plan, **stop and wait for explicit user approval**. Do not start craft / tdd until you receive confirmation in a separate message.
 
 If the user replies with adjustments, revise the plan and re-confirm. Do not silently absorb the adjustments and start coding.
 

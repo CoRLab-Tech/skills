@@ -58,6 +58,28 @@ The cycle should produce a logical commit-sized change. Move on to the next beha
 
 **Don't snapshot trivially.** Snapshots that "look right and we'll fix when they break" become noise. Use sparingly, only where the structure is genuinely the contract.
 
+## Good-test gate
+
+A test passes this gate before it counts as red.
+
+- **Names the break.** If it fails, the name says which behavior is broken. `"rejects expired tokens"`, not `"test validate"`.
+- **Literal expectations.** `expect(total).toBe(42)`, never `toBe(price * qty)`. Recomputing the answer with the code under test proves nothing.
+- **No tautologies or mirror assertions.** A test that restates the implementation line by line passes whatever the implementation does.
+- **No change-detector tests.** If it fails on every harmless edit and never on a real bug, delete it.
+- **Mocks only at boundaries**, and kept in sync with the real contract. A mock that outlives a contract change is how tests pass while production breaks; verify against the real thing (contract test, recorded response) when the boundary changes.
+
+At the end run the **whole** suite. Report unrelated failures to the user; never skip, delete, or quarantine them to get green.
+
+### Excuse → Reality
+
+| Excuse | Reality |
+|---|---|
+| "Too simple to test" | Simple code is where the regression test costs one line. Write it. |
+| "I'll write tests after" | After-tests pass on first run, so they prove nothing about the test. |
+| "Manual check is enough" | It is gone next commit. The test is the repeatable check. |
+| "Just this once, skip red" | A test never seen failing may never fail. Watch it fail. |
+| "The test is hard to write" | The design is too coupled. Fix the seam, not the discipline. |
+
 ## Test naming
 
 Follow `TESTING.md`. If the project hasn't pinned a convention, default to:

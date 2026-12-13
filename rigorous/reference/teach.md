@@ -73,6 +73,18 @@ Write `STACK.md` as a short table for the choices and a "Decisions" section for 
 
 Write `TESTING.md` with sections matching these answers. Include 1–2 example test names from the project that exemplify the conventions.
 
+## File 4 — GLOSSARY.md (lazy, optional)
+
+Create only when domain terms collide or confuse (one word, two meanings; two words, one thing). One line per term: the word, the meaning, the word to avoid. Don't ask for it up front; add it when the first collision shows up.
+
+## ADRs
+
+Write an ADR only when a decision is hard to reverse, surprising to a future reader, **and** a real trade-off against alternatives. Otherwise the commit message is enough. Record in PRINCIPLES.md that this is the bar.
+
+## Mechanical rules belong in tooling
+
+If a PRINCIPLES.md rule can be enforced by a lint rule, hook, or CI check (banned imports, no `console.log`, file-size cap), suggest the enforcement instead of writing prose. Prose rules get ignored; failing builds do not. Keep prose for judgement calls.
+
 ## How to run the conversation
 
 1. **Read existing files first** if any of the three already exist — don't overwrite without reviewing what's there.

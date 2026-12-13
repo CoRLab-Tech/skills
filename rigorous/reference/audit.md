@@ -94,7 +94,23 @@ Severity scale here is sharper:
 - `low` — best-practice deviation, no immediate impact.
 - `info` — observation, no action required.
 
-End with a one-paragraph posture summary: roughly how healthy is this codebase on the audit dimensions checked? Where is the technical debt accumulating?
+**Verify every `critical` and `high` before reporting.** Reproduce it, or cite the exact line plus the input or exploit path that reaches it. Cannot do either: downgrade to `medium` or drop it, and say it is unverified.
+
+**Score each dimension 0–4** (0 = broken, 2 = gaps with plausible impact, 4 = nothing found at this depth):
+
+```markdown
+| Dimension | Score | Basis |
+|---|---|---|
+| Performance | 3 | <one line> |
+| Security | 2 | ... |
+| Dependencies | ... | |
+| Concurrency / integrity | ... | |
+| Observability | ... | |
+```
+
+End with a `Tools not run:` line (tool + why: not installed, no lockfile, needs approval).
+
+Then a one-paragraph posture summary: roughly how healthy is this codebase on the audit dimensions checked? Where is the technical debt accumulating?
 
 ## Discipline
 

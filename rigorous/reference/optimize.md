@@ -98,6 +98,8 @@ If the improvement is small relative to your target, the bottleneck wasn't where
 
 If the improvement is large, ship it. Don't keep optimizing past your target — diminishing returns kill maintainability.
 
+**Regression between two known commits?** Skip the hypothesising: write a script that runs the benchmark and exits non-zero past the threshold, then `git bisect run ./bench-threshold.sh`.
+
 ### 8. Add a regression test or monitor
 
 Performance regressions are silent. Either:

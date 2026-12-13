@@ -4,6 +4,8 @@ Strip the code to its essence. Remove what doesn't earn its place. The output is
 
 Channeled from the Brian Kernighan rule: *"Controlling complexity is the essence of computer programming."*
 
+Default scope: the current diff (`git diff $(git merge-base HEAD main)`), unless a target is given. This is the engineering counterpart of Claude Code's built-in `/simplify`: same intent, but it follows PRINCIPLES.md.
+
 ## When to invoke
 
 - After a feature has been live and stable for a while — the structures that helped during development are now ceremony.
